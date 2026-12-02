@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111623">
+<title>Ошибка 31.12 — новогодний квест</title>
+<style>
+:root{color-scheme:dark;--bg:#111623;--panel:#191f30;--line:#343c55;--text:#f6f3ff;--muted:#b4bed5;--mint:#9efad7;--pink:#ffa4b1;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 87% 10%,#302347 0%,transparent 42%),var(--bg);min-height:100vh}
+.shell{max-width:1120px;padding:0 32px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:26px 0;border-bottom:1px solid var(--line);font-size:.875rem;letter-spacing:.07em;color:var(--muted)}
+.brand{font-weight:800;color:var(--text)}.brand span{color:var(--mint);margin-right:8px}.status{color:var(--pink)}.status.online{color:var(--mint)}
+.hero{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:32px;padding:43px 0 34px}.eyebrow,.meta{font:700 .875rem ui-monospace,monospace;letter-spacing:.09em;color:var(--mint);text-transform:uppercase}
+h1{font-size:clamp(3rem,8vw,6.6rem);letter-spacing:-.08em;line-height:.95;margin:14px 0 18px;font-weight:850}h1 span{display:block;color:var(--mint)}
+p{line-height:1.55;margin:0;color:var(--muted)}.hero p{max-width:480px}
+.art{position:relative;display:grid;place-items:center;min-height:240px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:radial-gradient(ellipse,#44376255,transparent 72%),repeating-linear-gradient(0deg,#aeb3fa12 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#aeb3fa12 0 1px,transparent 1px 24px),#171929}
+.art pre{position:relative;color:#a8ffdb;font:700 clamp(13px,2vw,20px)/1.12 ui-monospace,monospace;margin:0;text-shadow:0 0 14px #49eeb787}.art pre span{color:#ffd18e}.spark{position:absolute;color:#c5a5ed;font:1.35rem monospace}.s1{top:18%;left:18%}.s2{bottom:24%;right:13%}.s3{top:23%;right:19%}.s4{bottom:17%;left:24%}
+.game{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;padding-bottom:24px}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}.card h2{margin:9px 0 12px;font-size:clamp(1.45rem,3vw,2rem);line-height:1.15;letter-spacing:-.035em}.side h2{font-size:1.35rem;margin-top:0}.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:17px 0}.slot{min-width:0;padding:12px 0;text-align:center;border:1px solid var(--line);border-radius:9px;background:#111623;font:700 1.45rem monospace;color:#8995ae}.slot.filled{border-color:#54967f;color:var(--mint)}.progress{height:5px;border-radius:20px;background:#313950;overflow:hidden;margin:16px 0 10px}.progress span{display:block;height:100%;background:var(--mint);width:0}
+form{margin-top:19px}label{display:block;font-size:.95rem;margin-bottom:8px}input,button{font:inherit;border-radius:9px;min-height:46px}input{width:100%;border:1px solid #596580;padding:10px 12px;background:#111623;color:var(--text)}button{cursor:pointer;padding:9px 16px;background:var(--mint);color:#11251f;font-weight:750;border:1px solid transparent}button:hover{background:#c9ffec}button.secondary{color:var(--muted);background:transparent;border-color:var(--line)}button:focus-visible,input:focus-visible{outline:2px solid #ffd18e;outline-offset:3px}.controls{display:flex;gap:8px}.feedback{min-height:1.55em;margin-top:8px;color:var(--pink)}.feedback.good{color:var(--mint)}.foot{padding:0 0 24px}.foot button{font-size:.9rem}.success{color:var(--mint);margin-top:18px}code{color:#d8c6ff} [hidden]{display:none!important}
+@media(max-width:680px){.shell{padding:0 16px}header{padding:17px 0;letter-spacing:0}.hero{grid-template-columns:1fr;padding:27px 0 20px;gap:18px}.art{min-height:125px}.art pre{font-size:13px}.game{grid-template-columns:1fr;gap:12px}.card{padding:18px}.slots{margin:12px 0}.controls{flex-wrap:wrap}.controls input{flex:1 1 130px}}
+</style>
+</head>
+<body><main class="shell">
+<header><div class="brand"><span>❄</span> НОВОГОДНИЙ КВЕСТ</div><div class="status" id="status">● Сервер отключён</div></header>
+<section class="hero">
+<div><div class="eyebrow">Информатика · 5 заданий</div><h1>Ошибка <span>31.12</span></h1><p>До полуночи осталось несколько минут. Праздничный сервер завис, гирлянда погасла, а музыка пропала. Решите задачи, соберите код и восстановите сервер.</p></div>
+<div class="art" aria-hidden="true"><i class="spark s1">+</i><i class="spark s2">✧</i><i class="spark s3">✦</i><i class="spark s4">·</i><pre>     <span>✦</span>
+    /1\
+   /010\
+  /10<span>✧</span>01\
+ /0110101\
+/01<span>✧</span>010<span>✧</span>10\
+    |<span>11</span>|</pre></div>
+</section>
+<div class="game">
+<section class="card" aria-labelledby="task-title">
+<div class="meta" id="round"></div><h2 id="task-title" tabindex="-1"></h2><p id="question"></p>
+<form id="answer-form"><label id="answer-label" for="answer"></label><div class="controls"><input id="answer" required autocomplete="off" inputmode="numeric" maxlength="24"><button id="submit">Проверить</button></div></form>
+<p class="feedback" id="feedback" role="status"></p><button id="next" type="button" hidden>Следующее задание</button>
+</section>
+<aside class="card side" aria-labelledby="code-title"><h2 id="code-title">Код восстановления</h2><p>Каждое решение открывает одну цифру.</p><div class="slots" id="slots"></div><div class="progress" aria-hidden="true"><span id="bar"></span></div><p id="count"></p></aside>
+</div>
+<div class="foot"><button id="reset" class="secondary" type="button">Начать заново</button></div>
+</main>
+<script>
+const tasks = [
+ { title:'Двоичный пароль', question:'На табло сервера появилось число <code>1001₂</code>. Переведите его в десятичную систему.', label:'Число в десятичной системе', answer:'9', digit:'9', hint:'Разряды справа налево имеют веса 1, 2, 4 и 8.' },
+ { title:'Гирлянда на XOR', question:'Гирлянда горит, когда включён ровно один из двух переключателей. Запишите четыре результата для <code>00</code>, <code>01</code>, <code>10</code>, <code>11</code> в этом порядке. Единица означает, что гирлянда горит.', label:'Четыре нуля и единицы по порядку', answer:'0110', digit:'2', hint:'Проверьте, сколько переключателей включено в каждой паре.', note:'В столбце две единицы.' },
+ { title:'Робот раздаёт подарки', question:'У робота было 16 подарков. Три раза подряд он отдаёт 5 подарков и получает 2 новых. Сколько подарков у него останется?', label:'Количество подарков', answer:'7', digit:'7', hint:'Посчитайте, на сколько уменьшается запас за один повтор.' },
+ { title:'Пропавший плейлист', question:'Выберите номер аудиофайла.<br>1 — <code>snow.png</code><br>2 — <code>toast.txt</code><br>3 — <code>playlist.mp3</code><br>4 — <code>party.xlsx</code>', label:'Номер файла', answer:'3', digit:'3', hint:'Посмотрите на расширение каждого файла.' },
+ { title:'Последнее поздравление', question:'Программа должна вывести <code>2027</code>. Сейчас в ней написано <code>print("202" + "6")</code>. Какую цифру надо поставить вместо шестёрки?', label:'Новая цифра', answer:'7', digit:'7', hint:'Оператор + соединяет две строки.' }
+];
+const $ = id => document.getElementById(id);
+const code = tasks.map(task => task.digit).join('');
+let index = 0;
+let digits = [];
+let finished = false;
+function show() {
+  const task = tasks[index];
+  $('round').textContent = finished ? 'Восстановление завершено' : task ? 'Задание ' + (index + 1) + ' из ' + tasks.length : 'Финал';
+  $('task-title').textContent = finished ? 'Сервер восстановлен!' : task ? task.title : 'Запустите сервер';
+  $('question').innerHTML = finished ? 'Гирлянда горит, музыка играет. С Новым 2027 годом!' : task ? task.question : 'Введите пять собранных цифр в порядке заданий.';
+  $('answer-label').textContent = task ? task.label : 'Пятизначный код';
+  $('answer').value = '';
+  $('answer-form').hidden = finished;
+  $('submit').textContent = task ? 'Проверить' : 'Запустить сервер';
+  $('next').hidden = true;
+  feedback('');
+  updateProgress();
+}
+function updateProgress() {
+  $('slots').replaceChildren(...tasks.map((_, i) => {
+    const slot = document.createElement('span');
+    slot.className = digits[i] ? 'slot filled' : 'slot';
+    slot.textContent = digits[i] || '·';
+    slot.setAttribute('aria-label', 'Цифра ' + (i + 1) + ': ' + (digits[i] || 'не открыта'));
+    return slot;
+  }));
+  $('bar').style.width = digits.length / tasks.length * 100 + '%';
+  $('count').textContent = 'Собрано ' + digits.length + ' из ' + tasks.length;
+  $('status').textContent = finished ? '● Сервер в сети' : '● Сервер отключён';
+  $('status').classList.toggle('online', finished);
+}
+function feedback(message, correct = false) {
+  $('feedback').textContent = message;
+  $('feedback').classList.toggle('good', correct);
+}
+$('answer-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const task = tasks[index];
+  const answer = $('answer').value.trim().replace(/[\s,;]/g, '');
+  if (answer !== (task ? task.answer : code)) {
+    feedback(task ? 'Попробуйте ещё раз. ' + task.hint : 'Код не подошёл. Сверьте цифры и их порядок.');
+    return;
+  }
+  if (!task) {
+    finished = true;
+    show();
+    $('task-title').focus();
+    return;
+  }
+  digits.push(task.digit);
+  updateProgress();
+  feedback([task.note, 'Верно! Открыта цифра ' + task.digit + '.'].filter(Boolean).join(' '), true);
+  $('answer-form').hidden = true;
+  $('next').textContent = digits.length === tasks.length ? 'Ввести код' : 'Следующее задание';
+  $('next').hidden = false;
+  $('next').focus();
+});
+$('next').addEventListener('click', () => { index += 1; show(); $('task-title').focus(); });
+$('reset').addEventListener('click', () => {
+  if (digits.length && !finished && !window.confirm('Сбросить собранные цифры?')) return;
+  index = 0; digits = []; finished = false; show(); $('task-title').focus();
+});
+show();
+</script>
+</body></html>
