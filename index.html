@@ -15,7 +15,7 @@ h1{font-size:clamp(3rem,8vw,6.6rem);letter-spacing:-.08em;line-height:.95;margin
 p{line-height:1.55;margin:0;color:var(--muted)}.hero p{max-width:480px}
 .art{position:relative;display:grid;place-items:center;min-height:240px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:radial-gradient(ellipse,#44376255,transparent 72%),repeating-linear-gradient(0deg,#aeb3fa12 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,#aeb3fa12 0 1px,transparent 1px 24px),#171929}
 .art pre{position:relative;color:#a8ffdb;font:700 clamp(13px,2vw,20px)/1.12 ui-monospace,monospace;margin:0;text-shadow:0 0 14px #49eeb787}.art pre span{color:#ffd18e}.spark{position:absolute;color:#c5a5ed;font:1.35rem monospace}.s1{top:18%;left:18%}.s2{bottom:24%;right:13%}.s3{top:23%;right:19%}.s4{bottom:17%;left:24%}
-.game{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;padding-bottom:24px}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}.card h2{margin:9px 0 12px;font-size:clamp(1.45rem,3vw,2rem);line-height:1.15;letter-spacing:-.035em}.side h2{font-size:1.35rem;margin-top:0}.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:17px 0}.slot{min-width:0;padding:12px 0;text-align:center;border:1px solid var(--line);border-radius:9px;background:#111623;font:700 1.45rem monospace;color:#8995ae}.slot.filled{border-color:#54967f;color:var(--mint)}.progress{height:5px;border-radius:20px;background:#313950;overflow:hidden;margin:16px 0 10px}.progress span{display:block;height:100%;background:var(--mint);width:0}
+.game{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;padding-bottom:24px}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}.card h2{margin:9px 0 12px;font-size:clamp(1.45rem,3vw,2rem);line-height:1.15;letter-spacing:-.035em}.side h2{font-size:1.35rem;margin-top:0}.slots{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:17px 0}.slot{min-width:0;padding:12px 0;text-align:center;border:1px solid var(--line);border-radius:9px;background:#111623;font:700 1.45rem monospace;color:#8995ae}.slot.filled{border-color:#54967f;color:var(--mint)}.progress{height:5px;border-radius:20px;background:#313950;overflow:hidden;margin:16px 0 10px}.progress span{display:block;height:100%;background:var(--mint);width:0}
 form{margin-top:19px}label{display:block;font-size:.95rem;margin-bottom:8px}input,button{font:inherit;border-radius:9px;min-height:46px}input{width:100%;border:1px solid #596580;padding:10px 12px;background:#111623;color:var(--text)}button{cursor:pointer;padding:9px 16px;background:var(--mint);color:#11251f;font-weight:750;border:1px solid transparent}button:hover{background:#c9ffec}button.secondary{color:var(--muted);background:transparent;border-color:var(--line)}button:focus-visible,input:focus-visible{outline:2px solid #ffd18e;outline-offset:3px}.controls{display:flex;gap:8px}.feedback{min-height:1.55em;margin-top:8px;color:var(--pink)}.feedback.good{color:var(--mint)}.foot{padding:0 0 24px}.foot button{font-size:.9rem}.success{color:var(--mint);margin-top:18px}code{color:#d8c6ff} [hidden]{display:none!important}
 @media(max-width:680px){.shell{padding:0 16px}header{padding:17px 0;letter-spacing:0}.hero{grid-template-columns:1fr;padding:27px 0 20px;gap:18px}.art{min-height:125px}.art pre{font-size:13px}.game{grid-template-columns:1fr;gap:12px}.card{padding:18px}.slots{margin:12px 0}.controls{flex-wrap:wrap}.controls input{flex:1 1 130px}}
 </style>
@@ -23,7 +23,7 @@ form{margin-top:19px}label{display:block;font-size:.95rem;margin-bottom:8px}inpu
 <body><main class="shell">
 <header><div class="brand"><span>❄</span> НОВОГОДНИЙ КВЕСТ</div><div class="status" id="status">● Сервер отключён</div></header>
 <section class="hero">
-<div><div class="eyebrow">Информатика · 5 заданий</div><h1>Ошибка <span>31.12</span></h1><p>До полуночи осталось несколько минут. Праздничный сервер завис, гирлянда погасла, а музыка пропала. Решите задачи, соберите код и восстановите сервер.</p></div>
+<div><div class="eyebrow">Информатика · 7 заданий</div><h1>Ошибка <span>31.12</span></h1><p>До полуночи осталось несколько минут. Праздничный сервер завис, гирлянда погасла, а музыка пропала. Решите задачи, соберите код и восстановите сервер.</p></div>
 <div class="art" aria-hidden="true"><i class="spark s1">+</i><i class="spark s2">✧</i><i class="spark s3">✦</i><i class="spark s4">·</i><pre>     <span>✦</span>
     /1\
    /010\
@@ -44,11 +44,13 @@ form{margin-top:19px}label{display:block;font-size:.95rem;margin-bottom:8px}inpu
 </main>
 <script>
 const tasks = [
- { title:'Двоичный пароль', question:'На табло сервера появилось число <code>1001₂</code>. Переведите его в десятичную систему.', label:'Число в десятичной системе', answer:'9', digit:'9', hint:'Разряды справа налево имеют веса 1, 2, 4 и 8.' },
- { title:'Гирлянда на XOR', question:'Гирлянда горит, когда включён ровно один из двух переключателей. Запишите четыре результата для <code>00</code>, <code>01</code>, <code>10</code>, <code>11</code> в этом порядке. Единица означает, что гирлянда горит.', label:'Четыре нуля и единицы по порядку', answer:'0110', digit:'2', hint:'Проверьте, сколько переключателей включено в каждой паре.', note:'В столбце две единицы.' },
- { title:'Робот раздаёт подарки', question:'У робота было 16 подарков. Три раза подряд он отдаёт 5 подарков и получает 2 новых. Сколько подарков у него останется?', label:'Количество подарков', answer:'7', digit:'7', hint:'Посчитайте, на сколько уменьшается запас за один повтор.' },
- { title:'Пропавший плейлист', question:'Выберите номер аудиофайла.<br>1 — <code>snow.png</code><br>2 — <code>toast.txt</code><br>3 — <code>playlist.mp3</code><br>4 — <code>party.xlsx</code>', label:'Номер файла', answer:'3', digit:'3', hint:'Посмотрите на расширение каждого файла.' },
- { title:'Последнее поздравление', question:'Программа должна вывести <code>2027</code>. Сейчас в ней написано <code>print("202" + "6")</code>. Какую цифру надо поставить вместо шестёрки?', label:'Новая цифра', answer:'7', digit:'7', hint:'Оператор + соединяет две строки.' }
+ { title:'Двоичный пароль', question:'Переведите <code>11010110₂</code> в десятичную систему.', label:'Число в десятичной системе', answer:'214', digit:'4', hint:'Сложите веса разрядов, в которых стоят единицы.', note:'128 + 64 + 16 + 4 + 2 = 214.' },
+ { title:'Шестнадцатеричный ключ', question:'Переведите число <code>753₈</code> в шестнадцатеричную систему. Используйте латинские буквы.', label:'Число в шестнадцатеричной системе без указания основания', answer:'1EB', digit:'1', hex:true, hint:'Замените каждую восьмеричную цифру тремя битами. Затем сгруппируйте биты справа налево по четыре.', note:'753₈ = 111101011₂ = 1EB₁₆.' },
+ { title:'Код без совпадений', question:'Известны коды букв: <code>А = 00</code>, <code>Б = 01</code>, <code>В = 10</code>, <code>Г = 110</code>. Подберите кратчайший двоичный код для буквы Д, чтобы выполнялось прямое условие Фано.', label:'Двоичный код буквы Д', answer:'111', digit:'3', hint:'Ни одно кодовое слово не должно быть началом другого. Проверьте, почему код 11 использовать нельзя.', note:'Код 11 был бы началом 110. Из трёхбитных кодов подходит только 111.' },
+ { title:'Запись новогоднего эфира', question:'Записали 12 секунд несжатого стереозвука. Частота дискретизации — 32 768 Гц, глубина кодирования — 16 бит на отсчёт. Найдите объём записи в КБ. Заголовок файла не учитывайте. Считайте, что 1 КБ = 1024 байта.', label:'Объём записи в КБ', answer:'1536', digit:'6', hint:'Вычислите число бит: частота × длительность × глубина × число каналов. Затем переведите биты в байты, а байты — в КБ.', note:'32 768 × 12 × 16 × 2 ÷ 8 ÷ 1024 = 1536 КБ.' },
+ { title:'Сколько бит в архиве?', question:'Объём файла — <code>2 МБ + 256 КБ + 32 байта</code>. Сколько в нём бит? Считайте, что 1 МБ = 1024 КБ, 1 КБ = 1024 байта, 1 байт = 8 бит.', label:'Объём файла в битах', answer:'18874624', digit:'2', hint:'Сначала переведите каждое слагаемое в байты и сложите. Затем умножьте сумму на 8.', note:'(2 × 1024² + 256 × 1024 + 32) × 8 = 18 874 624 бита.' },
+ { title:'Резервная копия сервера', question:'В хранилище осталось <code>1,5 ТБ</code> свободного места. Сколько это МБ? Считайте, что 1 ТБ = 1024 ГБ, а 1 ГБ = 1024 МБ.', label:'Свободное место в МБ', answer:'1572864', digit:'8', hint:'Сначала переведите терабайты в гигабайты, затем гигабайты в мегабайты.', note:'1,5 × 1024 × 1024 = 1 572 864 МБ.' },
+ { title:'Логическая схема гирлянды', question:'Гирлянда горит, если истинно выражение <code>(A ⊕ B) ∨ (¬A ∧ C)</code>. Переберите все восемь наборов значений A, B и C. В скольких случаях горит гирлянда?', label:'Количество подходящих наборов', answer:'5', digit:'5', hint:'Сначала отметьте строки, где A и B различаются. Затем найдите дополнительные строки, где A = 0 и C = 1.', note:'Подходят наборы 001, 010, 011, 100 и 101.' }
 ];
 const $ = id => document.getElementById(id);
 const code = tasks.map(task => task.digit).join('');
@@ -59,9 +61,10 @@ function show() {
   const task = tasks[index];
   $('round').textContent = finished ? 'Восстановление завершено' : task ? 'Задание ' + (index + 1) + ' из ' + tasks.length : 'Финал';
   $('task-title').textContent = finished ? 'Сервер восстановлен!' : task ? task.title : 'Запустите сервер';
-  $('question').innerHTML = finished ? 'Гирлянда горит, музыка играет. С Новым 2027 годом!' : task ? task.question : 'Введите пять собранных цифр в порядке заданий.';
-  $('answer-label').textContent = task ? task.label : 'Пятизначный код';
+  $('question').innerHTML = finished ? 'Гирлянда горит, музыка играет. С Новым 2027 годом!' : task ? task.question : 'Введите семь собранных цифр в порядке заданий.';
+  $('answer-label').textContent = task ? task.label : 'Семизначный код';
   $('answer').value = '';
+  $('answer').inputMode = task?.hex ? 'text' : 'numeric';
   $('answer-form').hidden = finished;
   $('submit').textContent = task ? 'Проверить' : 'Запустить сервер';
   $('next').hidden = true;
@@ -88,7 +91,7 @@ function feedback(message, correct = false) {
 $('answer-form').addEventListener('submit', event => {
   event.preventDefault();
   const task = tasks[index];
-  const answer = $('answer').value.trim().replace(/[\s,;]/g, '');
+  const answer = $('answer').value.trim().replace(/[\s,;]/g, '').toUpperCase();
   if (answer !== (task ? task.answer : code)) {
     feedback(task ? 'Попробуйте ещё раз. ' + task.hint : 'Код не подошёл. Сверьте цифры и их порядок.');
     return;
